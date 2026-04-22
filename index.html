@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+    <style>
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      .spinner {
+        animation: spin 0.8s linear infinite;
+      }
+    </style>
+  </head>
+  <body class="bg-[#253677] font-['Segoe_UI',sans-serif] min-h-screen flex items-center justify-center p-4">
+
+    <div class="bg-white rounded-[25px] w-full max-w-[900px] overflow-hidden">
+
+      <!-- Header + Search -->
+      <div class="bg-gradient-to-br from-[#3498db] to-[#2c3e50] text-white px-8 py-6 text-center">
+        <h3 class="text-2xl sm:text-3xl font-semibold mb-1">Weather App</h3>
+        <p class="text-sm sm:text-base opacity-90 mb-5">Current weather condition and air quality information</p>
+        <div class="flex max-w-[520px] mx-auto">
+          <input
+            type="text"
+            placeholder="Enter Your City"
+            id="searchbox"
+            class="flex-1 h-[50px] border-none outline-none bg-[#EBEEF1] px-5 rounded-l-full text-base text-gray-700 placeholder-gray-400 min-w-0"
+          />
+          <button
+            onclick="handleSearch()"
+            class="px-6 bg-[#2c3e50] text-white rounded-r-full text-sm cursor-pointer whitespace-nowrap transition-colors duration-200 hover:bg-[#3d5166]"
+          >
+            Search
+          </button>
+        </div>
+      </div>
+
+      <!-- Body Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-[1.6fr_1.4fr] gap-4 p-4">
+
+        <!-- Left: Weather Panel -->
+        <div class="bg-gradient-to-br from-[#3498db] to-[#2980b9] text-white rounded-[18px] px-5 pt-5 pb-6">
+          <div class="flex items-center gap-4 flex-wrap mb-5">
+            <img src="images/clear.png" alt="Weather" id="weatherimg" class="w-[90px] sm:w-[130px] lg:w-[150px] flex-shrink-0" />
+            <div>
+              <div class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-none" id="temp">22°C</div>
+              <div class="text-lg sm:text-xl lg:text-2xl font-medium mt-1.5 mb-0.5" id="cityName">Faisalabad</div>
+              <div class="text-base sm:text-lg opacity-90" id="weather">Sunny</div>
+            </div>
+          </div>
+          <div class="flex justify-around border-t border-white/25 pt-4 gap-2 flex-wrap">
+            <div class="text-center min-w-[60px]">
+              <div class="text-lg sm:text-xl font-bold"><span id="humidity">65</span>%</div>
+              <div class="text-xs opacity-80 mt-0.5">Humidity</div>
+            </div>
+            <div class="text-center min-w-[60px]">
+              <div class="text-lg sm:text-xl font-bold"><span id="wind">15</span> km/h</div>
+              <div class="text-xs opacity-80 mt-0.5">Wind Speed</div>
+            </div>
+            <div class="text-center min-w-[60px]">
+              <div class="text-lg sm:text-xl font-bold"><span id="pressure">1013</span> hPa</div>
+              <div class="text-xs opacity-80 mt-0.5">Pressure</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="flex flex-col gap-3">
+
+          <!-- Air Quality -->
+          <div class="border-l-4 border-[#3498db] rounded-r-2xl p-4 pl-5 shadow-md bg-white">
+            <h2 class="text-[17px] font-semibold text-gray-500 mb-2">Air Quality</h2>
+            <div class="text-[30px] font-bold text-[#27ae60]" id="quality">Good</div>
+            <div class="text-sm text-gray-400 mt-1">PM2.5: <span id="pm">12</span> μg/m³</div>
+          </div>
+
+          <!-- 5-Day Forecast -->
+          <div class="border-l-4 border-[#3498db] rounded-r-2xl p-4 pl-5 shadow-md bg-white">
+            <h2 class="text-[17px] font-semibold text-gray-500 mb-3">5-Day Forecast</h2>
+            <div class="flex justify-between items-end gap-1">
+
+              <div class="text-center flex-1 min-w-0">
+                <div class="text-[11px] text-gray-400 mb-1">Mon</div>
+                <img class="w-7 sm:w-9 mx-auto mb-1" src="https://img.icons8.com/color/48/000000/sun.png" alt="Sunny" />
+                <div class="text-xs sm:text-sm font-medium text-gray-700">24°C</div>
+              </div>
+
+              <div class="text-center flex-1 min-w-0">
+                <div class="text-[11px] text-gray-400 mb-1">Tue</div>
+                <img class="w-7 sm:w-9 mx-auto mb-1" src="https://img.icons8.com/color/48/000000/partly-cloudy-day.png" alt="Partly cloudy" />
+                <div class="text-xs sm:text-sm font-medium text-gray-700">22°C</div>
+              </div>
+
+              <div class="text-center flex-1 min-w-0">
+                <div class="text-[11px] text-gray-400 mb-1">Wed</div>
+                <img class="w-7 sm:w-9 mx-auto mb-1" src="https://img.icons8.com/color/48/000000/partly-cloudy-day.png" alt="Partly cloudy" />
+                <div class="text-xs sm:text-sm font-medium text-gray-700">19°C</div>
+              </div>
+
+              <div class="text-center flex-1 min-w-0">
+                <div class="text-[11px] text-gray-400 mb-1">Thu</div>
+                <img class="w-7 sm:w-9 mx-auto mb-1" src="https://img.icons8.com/color/48/000000/rain.png" alt="Rain" />
+                <div class="text-xs sm:text-sm font-medium text-gray-700">17°C</div>
+              </div>
+
+              <div class="text-center flex-1 min-w-0">
+                <div class="text-[11px] text-gray-400 mb-1">Fri</div>
+                <img class="w-7 sm:w-9 mx-auto mb-1" src="https://img.icons8.com/color/48/000000/partly-cloudy-day.png" alt="Partly cloudy" />
+                <div class="text-xs sm:text-sm font-medium text-gray-700">21°C</div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+    <script src="index.js"></script>
+  </body>
+</html>
